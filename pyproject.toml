@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bedrock-routing-fallback-sim"
+version = "1.0.0"
+description = "Deterministic AWS Bedrock multi-model routing, circuit-breaker, and cross-region throttling fallback simulator."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Navyasri Amand", email = "navyawork8121@gmail.com"}]
+
+[tool.setuptools.packages.find]
+where = ["src"]
