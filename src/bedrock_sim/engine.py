@@ -106,7 +106,7 @@ def simulate_policy(
                     served = "sonnet-us-east-1"
                     status = "OK"
                     cost = ENDPOINT_COST_USD[served]
-                    # Bug in v0.1.0: forgets to reset consec_fail = 0 on primary recovery
+                    consec_fail = 0
                 else:
                     consec_fail += 1
                     if consec_fail >= breaker_threshold:
