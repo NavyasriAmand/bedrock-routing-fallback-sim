@@ -1,0 +1,50 @@
+{
+  "tests_total": 7,
+  "coverage_line_pct": 100.0,
+  "total_requests": 300,
+  "blind_availability_pct": 63.33,
+  "blind_amplification": 1.733,
+  "blind_failed": 110,
+  "naive_availability_pct": 93.33,
+  "naive_amplification": 1.367,
+  "naive_cost_usd": 3.708,
+  "cb_availability_pct": 99.67,
+  "cb_amplification": 1.133,
+  "cb_cost_usd": 3.9707,
+  "cb_breaker_trips": 16,
+  "cb_primary_served": 184,
+  "cb_fallback_served": 96,
+  "cb_secondary_served": 19,
+  "availability_gain_pct": 36.34,
+  "cost_delta_vs_naive_pct": 7.08,
+  "cooldown_sweep": [
+    {
+      "cooldown_ticks": 2,
+      "availability_pct": 99.67,
+      "retry_amplification": 1.2,
+      "breaker_trips": 36,
+      "total_cost_usd": 4.0299
+    },
+    {
+      "cooldown_ticks": 6,
+      "availability_pct": 99.67,
+      "retry_amplification": 1.133,
+      "breaker_trips": 16,
+      "total_cost_usd": 3.9707
+    },
+    {
+      "cooldown_ticks": 12,
+      "availability_pct": 99.67,
+      "retry_amplification": 1.11,
+      "breaker_trips": 9,
+      "total_cost_usd": 3.8967
+    },
+    {
+      "cooldown_ticks": 24,
+      "availability_pct": 99.67,
+      "retry_amplification": 1.097,
+      "breaker_trips": 5,
+      "total_cost_usd": 3.7783
+    }
+  ]
+}
