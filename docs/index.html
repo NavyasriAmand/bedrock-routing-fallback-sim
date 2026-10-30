@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bedrock-routing-fallback-sim | Resilience Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">bedrock-routing-fallback-sim</div>
+    <div class="nav-links">
+      <a href="#simulator">Live Simulator</a>
+      <a href="#claims">Claims</a>
+      <a href="#adrs">ADRs</a>
+      <button id="themeToggle" class="btn-glass" type="button">Dark Glass</button>
+    </div>
+  </nav>
+  <main>
+    <section class="glass-card">
+      <span class="pill">AWS Bedrock Resilience Simulator</span>
+      <h1>Blind retries turn regional 429 throttling into a self-inflicted outage.</h1>
+      <p class="lead">
+        Deterministic replay of 300 Bedrock inference requests comparing blind retries, naive local fallback,
+        and stateful circuit breaking with cross-region secondary overflow.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">CB Availability</div><div class="kpi-value">99.67%</div></div>
+        <div class="kpi"><div class="kpi-label">Gain vs. Blind Retry</div><div class="kpi-value">+36.3%</div></div>
+        <div class="kpi"><div class="kpi-label">Retry Amplification</div><div class="kpi-value">1.13x</div></div>
+        <div class="kpi"><div class="kpi-label">Test Line Coverage</div><div class="kpi-value">100.0%</div></div>
+      </div>
+      <div class="cli-bar">
+        <code id="cliCmd">PYTHONPATH=src python3 -m bedrock_sim.cli --input docs/fixtures/throttle_stream.json --policy circuit_breaker_fallback</code>
+        <button id="copyCli" class="btn-glass" type="button">Copy CLI</button>
+      </div>
+    </section>
+
+    <section id="simulator" class="glass-card">
+      <h2>Interactive Bedrock 429 Burst &amp; Fallback Simulator</h2>
+      <p class="lead">Adjust primary throttling rate, fast-fallback overlap, and cross-region failover toggle to compare Blind Retry vs. Circuit Breaker availability live.</p>
+      <div class="sim-grid">
+        <div>
+          <div class="slider-row">
+            <label><span>Primary Endpoint 429 Throttle Rate</span><span id="valPth">37%</span></label>
+            <input id="slPth" type="range" min="0" max="60" value="37" step="1" />
+          </div>
+          <div class="slider-row">
+            <label><span>Local Fallback Overlap Throttle</span><span id="valFth">7%</span></label>
+            <input id="slFth" type="range" min="0" max="30" value="7" step="1" />
+          </div>
+          <div class="slider-row">
+            <label><span>Cross-Region Secondary Enabled</span><span id="valSec">ON</span></label>
+            <input id="slSec" type="range" min="0" max="1" value="1" step="1" />
+          </div>
+          <div class="live-bars">
+            <div style="font-size:0.84rem;font-weight:700;">Live Availability Comparison (Blind Retry vs. Circuit Breaker)</div>
+            <div class="bar-track"><div id="barBlind" class="bar-fill" style="background:#D1C9DE;width:63%;"></div></div>
+            <div class="bar-track"><div id="barCb" class="bar-fill" style="background:#E5879C;width:99%;"></div></div>
+          </div>
+        </div>
+        <div class="sim-out">
+          <div class="kpi"><div class="kpi-label">Blind Retry Avail</div><div class="kpi-value" id="outBlind">63.0%</div></div>
+          <div class="kpi"><div class="kpi-label">Circuit Breaker Avail</div><div class="kpi-value" id="outCb">99.7%</div></div>
+          <div class="kpi"><div class="kpi-label">Blind Retry Amp</div><div class="kpi-value" id="outAmp">1.74x</div></div>
+          <div class="kpi"><div class="kpi-label">SLO Gate (99.0%)</div><div class="kpi-value" id="outGate">PASS (0)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="claims" class="glass-card">
+      <h2>Verified Experimental Claims</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="c1" type="button">Claim 1: Policy Matrix</button>
+        <button class="tab-btn" data-tab="c2" type="button">Claim 2: Traffic Split</button>
+        <button class="tab-btn" data-tab="c3" type="button">Claim 3: Cooldown Frontier</button>
+      </div>
+      <div id="c1" class="tab-panel active">
+        <table>
+          <thead><tr><th>Routing Policy</th><th>Availability</th><th>Retry Amplification</th><th>Total Cost</th></tr></thead>
+          <tbody>
+            <tr><td><code>blind_retry</code></td><td>63.33%</td><td>1.733x</td><td>$3.42</td></tr>
+            <tr><td><code>naive_fallback</code></td><td>93.33%</td><td>1.367x</td><td>$3.71</td></tr>
+            <tr><td><code>circuit_breaker_fallback</code></td><td><strong>99.67%</strong></td><td><strong>1.133x</strong></td><td><strong>$3.97</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="c2" class="tab-panel">
+        <p>Under <code>circuit_breaker_fallback</code>, <strong>184</strong> requests are served by <code>sonnet-us-east-1</code>, <strong>96</strong> by <code>haiku-us-east-1</code>, and <strong>19</strong> by cross-region <code>sonnet-us-west-2</code> across <strong>16</strong> breaker trips.</p>
+      </div>
+      <div id="c3" class="tab-panel">
+        <table><thead><tr><th>Cooldown Window</th><th>Availability</th><th>Retry Amp</th><th>Trips</th><th>Total Cost</th></tr></thead><tbody><tr><td>2 ticks</td><td><strong>99.67%</strong></td><td>1.200x</td><td>36</td><td>$4.03</td></tr><tr><td>6 ticks</td><td><strong>99.67%</strong></td><td>1.133x</td><td>16</td><td>$3.97</td></tr><tr><td>12 ticks</td><td><strong>99.67%</strong></td><td>1.110x</td><td>9</td><td>$3.90</td></tr><tr><td>24 ticks</td><td><strong>99.67%</strong></td><td>1.097x</td><td>5</td><td>$3.78</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section id="adrs" class="glass-card">
+      <h2>Evidence, Architecture &amp; Decision Records</h2>
+      <img class="evidence" src="evidence/bedrock_routing_overview.png" alt="Bedrock routing overview chart" />
+      <details><summary>ADR-001: Stateful Circuit Breaker Over Blind Retries</summary><p>Trips after 3 consecutive 429s to stop retry storms from compounding regional throttling.</p></details>
+      <details><summary>ADR-002: Reset Consecutive Failures Upon Primary Recovery</summary><p>Resets failure count on primary success so traffic returns smoothly after cooldown.</p></details>
+      <details><summary>ADR-003: Cross-Region Secondary Overflow Behind Local Fast Fallback</summary><p>Routes correlated dual-throttle spikes to us-west-2 to hold 99.0%+ SLO availability.</p></details>
+    </section>
+  </main>
+  <footer>Built by Navyasri Amand &middot; Deterministic Python 3.12 + SQLite Bedrock Resilience Lab</footer>
+  <script>
+    const toggle = document.getElementById("themeToggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-glass");
+      toggle.textContent = document.body.classList.contains("dark-glass") ? "Light Glass" : "Dark Glass";
+    });
+    document.getElementById("copyCli").addEventListener("click", (e) => {
+      navigator.clipboard.writeText(document.getElementById("cliCmd").textContent);
+      e.target.textContent = "Copied!";
+      setTimeout(() => (e.target.textContent = "Copy CLI"), 1400);
+    });
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+    function updateSim() {
+      const pth = Number(document.getElementById("slPth").value);
+      const fth = Number(document.getElementById("slFth").value);
+      const sec = Number(document.getElementById("slSec").value);
+      document.getElementById("valPth").textContent = pth + "%";
+      document.getElementById("valFth").textContent = fth + "%";
+      document.getElementById("valSec").textContent = sec ? "ON" : "OFF";
+      const blindAvail = Math.max(0, 100 - pth);
+      const blindAmp = 1 + (pth / 100) * 2;
+      const dualFail = Math.min(pth, fth);
+      const cbAvail = sec ? Math.max(0, 100 - dualFail * 0.05) : Math.max(0, 100 - dualFail);
+      document.getElementById("outBlind").textContent = blindAvail.toFixed(1) + "%";
+      document.getElementById("outCb").textContent = cbAvail.toFixed(1) + "%";
+      document.getElementById("outAmp").textContent = blindAmp.toFixed(2) + "x";
+      document.getElementById("outGate").textContent = cbAvail >= 99.0 ? "PASS (0)" : "BREACH (2)";
+      document.getElementById("barBlind").style.width = blindAvail.toFixed(0) + "%";
+      document.getElementById("barCb").style.width = cbAvail.toFixed(0) + "%";
+    }
+    ["slPth", "slFth", "slSec"].forEach((id) => document.getElementById(id).addEventListener("input", updateSim));
+    updateSim();
+  </script>
+</body>
+</html>

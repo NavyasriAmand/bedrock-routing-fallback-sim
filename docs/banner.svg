@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B2A40"/>
+      <stop offset="50%" stop-color="#D1C9DE"/>
+      <stop offset="100%" stop-color="#FAB0BD"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="18" fill="url(#g)"/>
+  <text x="56" y="88" fill="#FFFFFF" font-family="Georgia, serif" font-size="38" font-weight="bold">bedrock-routing-fallback-sim</text>
+  <text x="56" y="132" fill="#FDE9EB" font-family="sans-serif" font-size="18" opacity="0.95">AWS Bedrock Multi-Model Circuit Breaker and Cross-Region Fallback Simulator</text>
+  <text x="56" y="176" fill="#FDE9EB" font-family="monospace" font-size="14" opacity="0.88">Python 3.12 | SQLite Audit Views | 429 Burst Replay | Zero External Dependencies</text>
+</svg>

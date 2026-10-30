@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" width="980" height="250">
+  <rect width="980" height="250" rx="16" fill="#FDE9EB" stroke="#DFCADD" stroke-width="2"/>
+  <rect x="28" y="68" width="185" height="110" rx="12" fill="#3B2A40"/>
+  <text x="120" y="114" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="bold">429 Burst Stream</text>
+  <text x="120" y="138" text-anchor="middle" fill="#FAB0BD" font-family="sans-serif" font-size="12">300 Deterministic Ticks</text>
+  <rect x="262" y="68" width="205" height="110" rx="12" fill="#D1C9DE"/>
+  <text x="364" y="114" text-anchor="middle" fill="#3B2A40" font-family="sans-serif" font-size="15" font-weight="bold">Circuit Breaker Router</text>
+  <text x="364" y="138" text-anchor="middle" fill="#3B2A40" font-family="sans-serif" font-size="12">Sonnet -&gt; Haiku -&gt; West-2</text>
+  <rect x="516" y="68" width="200" height="110" rx="12" fill="#FAB0BD"/>
+  <text x="616" y="114" text-anchor="middle" fill="#3B2A40" font-family="sans-serif" font-size="15" font-weight="bold">SQLite Trace Ledger</text>
+  <text x="616" y="138" text-anchor="middle" fill="#3B2A40" font-family="sans-serif" font-size="12">3 Outcome &amp; Mix Views</text>
+  <rect x="766" y="68" width="185" height="110" rx="12" fill="#3B2A40"/>
+  <text x="858" y="114" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="bold">SLO Gate CLI</text>
+  <text x="858" y="138" text-anchor="middle" fill="#FAB0BD" font-family="sans-serif" font-size="12">Exit 2 on SLO/Storm</text>
+  <line x1="213" y1="123" x2="262" y2="123" stroke="#3B2A40" stroke-width="3"/>
+  <line x1="467" y1="123" x2="516" y2="123" stroke="#3B2A40" stroke-width="3"/>
+  <line x1="716" y1="123" x2="766" y2="123" stroke="#3B2A40" stroke-width="3"/>
+</svg>
